@@ -25,20 +25,20 @@ An enhanced implementation of the classic **2048** puzzle game featuring custom 
 ## ✨ Key Features
 
 ### 1. Dual Play Modes
-* **Human Mode:** Responsive keyboard controls supporting both `Arrow Keys` and `WASD`.
-* **Autonomous AI Mode:** Real-time inference powered by a pre-trained CNN-based Deep Q-Network (`AI_model.pth`) capable of navigating standard tiles and dynamic obstacles.
+- **Human Mode:** Responsive keyboard controls supporting both `Arrow Keys` and `WASD`.
+- **Autonomous AI Mode:** Real-time inference powered by a pre-trained CNN-based Deep Q-Network (`AI_model.pth`) capable of navigating standard tiles and dynamic obstacles.
 
 ### 2. Custom "Bell Pepper" Obstacle Mechanic
 To increase strategic depth beyond standard 2048 rules, the environment introduces a dynamic hazard:
-* **Spawn Condition:** Once a `128` tile is reached on the board, newly spawned tiles have a **1% probability** of becoming a **Bell Pepper obstacle** (internal value: `1`) instead of `2` or `4`.
-* **Destruction Rule:** Bell Peppers cannot merge with each other. To clear one from the board, the player (or AI) must merge a **`256` tile** directly into the obstacle.
-* **AI State Adaptation:** The RL agent encodes obstacles as a distinct state feature (`0.5` normalized weight), enabling the policy network to learn resource accumulation strategies to clear blocked cells.
+- **Spawn Condition:** Once a `128` tile is reached on the board, newly spawned tiles have a **1% probability** of becoming a **Bell Pepper obstacle** (internal value: `1`) instead of `2` or `4`.
+- **Destruction Rule:** Bell Peppers cannot merge with each other. To clear one from the board, the player (or AI) must merge a **`256` tile** directly into the obstacle.
+- **AI State Adaptation:** The RL agent encodes obstacles as a distinct state feature (`0.5` normalized weight), enabling the policy network to learn resource accumulation strategies to clear blocked cells.
 
 ### 3. System & Quality-of-Life Features
-* **State Persistence (Save/Load):** Serialize and restore exact board states, scores, and obstacle positions at any time.
-* **Bilingual Localization:** Instant runtime switching between **English** and **Vietnamese**.
-* **Audio & Settings:** Granular volume controls and toggles for background music (BGM) and sound effects (SFX).
-* **Fault-Tolerant Architecture:** Exception handling across file I/O and game loop states to prevent runtime crashes.
+- **State Persistence (Save/Load):** Serialize and restore exact board states, scores, and obstacle positions at any time.
+- **Bilingual Localization:** Instant runtime switching between **English** and **Vietnamese**.
+- **Audio & Settings:** Granular volume controls and toggles for background music (BGM) and sound effects (SFX).
+- **Fault-Tolerant Architecture:** Exception handling across file I/O and game loop states to prevent runtime crashes.
 
 ---
 
@@ -48,9 +48,9 @@ The agent interacts with a custom **OpenAI Gym-compatible environment** (`game/c
 
 ### 1. State Preprocessing (`game/rl/agent_dqn.py`)
 Raw $4 \times 4$ board states are transformed before feeding into the neural network:
-* **Logarithmic Scaling:** Standard tiles $x \in \{2, 4, 8, \dots\}$ are mapped via $\log_2(x)$ (e.g., $2 \to 1.0$, $4 \to 2.0$) to linearize exponential score growth.
-* **Obstacle Encoding:** Empty cells are represented as `0.0`, while Bell Pepper obstacles (`1`) are explicitly encoded as `0.5` so the convolutional filters clearly distinguish hazards from empty space (`0.0`) and `2`-tiles (`1.0`).
-* **Feature Normalization:** The entire tensor is scaled by `1/16.0` to stabilize gradient updates during backpropagation.
+- **Logarithmic Scaling:** Standard tiles $x \in \{2, 4, 8, \dots\}$ are mapped via $\log_2(x)$ (e.g., $2 \to 1.0$, $4 \to 2.0$) to linearize exponential score growth.
+- **Obstacle Encoding:** Empty cells are represented as `0.0`, while Bell Pepper obstacles (`1`) are explicitly encoded as `0.5` so the convolutional filters clearly distinguish hazards from empty space (`0.0`) and `2`-tiles (`1.0`).
+- **Feature Normalization:** The entire tensor is scaled by `1/16.0` to stabilize gradient updates during backpropagation.
 
 ### 2. Deep Q-Network (`game/rl/dqn_model.py`)
 A spatial CNN architecture extracts local adjacency and monotonicity patterns across the $4 \times 4$ grid:
@@ -87,21 +87,28 @@ cd Game-2048-with-AI
 ```bash
 pip install -r requirements.txt
 ```
-🚀 Usage
-Launch the Game
-Run the main application (includes both Human Mode and pre-trained AI Mode):
 
+---
+
+## 🚀 Usage
+
+### Launch the Game
+Run the main application (includes both Human Mode and pre-trained AI Mode):
 ```bash
 python main.py
 ```
 
-Train the DQN Agent from Scratch
+### Train the DQN Agent from Scratch
 To retrain the reinforcement learning model and save new checkpoints:
 ```bash
 python game/rl/train_dqn.py
 ```
 
-📂 Project Structure
+---
+
+## 📂 Project Structure
+
+```text
 Game-2048-with-AI/
 ├── assets/                  # Media assets (custom Shin-chan sprites, fonts, BGM/SFX)
 ├── checkpoints/             
@@ -124,3 +131,4 @@ Game-2048-with-AI/
 ├── main.py                  # Application entry point
 ├── requirements.txt         # Python dependencies
 └── README.md                # Project documentation
+```
