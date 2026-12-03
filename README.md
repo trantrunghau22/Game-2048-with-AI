@@ -79,7 +79,7 @@ micromamba activate game_2048
 
 ### 2. Clone the Repository
 ```bash
-git clone [https://github.com/trantrunghau22/Game-2048-with-AI.git](https://github.com/trantrunghau22/Game-2048-with-AI.git)
+git clone https://github.com/trantrunghau22/Game-2048-with-AI.git
 cd Game-2048-with-AI
 ```
 
